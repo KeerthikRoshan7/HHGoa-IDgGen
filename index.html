@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HH Goa 2026 — Frame & ID Card Generator</title>
+<meta name="description" content="Turn your photo into an HH Goa 2026 profile frame or builder ID card in seconds." />
+
+<!-- Default OG tags (overridden dynamically per-share via /api/og) -->
+<meta property="og:title" content="HH Goa 2026 — Frame Generator" />
+<meta property="og:description" content="I just made my HH Goa 2026 badge. #FrameInGoa" />
+<meta property="og:image" content="/assets/default-og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">HH GOA <span>2026</span></div>
+</header>
+
+<main class="wrap">
+  <h1>Make your HH Goa 2026 graphic</h1>
+  <p class="sub">Upload a photo → get a frame or ID card → share to X in one tap.</p>
+
+  <!-- Step 1: format switch -->
+  <div class="format-toggle" role="tablist">
+    <button class="fmt-btn active" data-format="A" id="btnA">PFP Frame</button>
+    <button class="fmt-btn" data-format="B" id="btnB">Builder ID Card</button>
+  </div>
+
+  <!-- Step 2: upload -->
+  <section id="uploadZone" class="upload-zone">
+    <input type="file" id="fileInput" accept="image/*" hidden />
+    <label for="fileInput" class="upload-label">
+      <div class="upload-icon">📷</div>
+      <div>Tap to upload a photo</div>
+      <div class="upload-hint">JPG, PNG, HEIC — any crop, any orientation</div>
+    </label>
+  </section>
+
+  <!-- Step 3: ID card fields (Format B only) -->
+  <section id="fieldsZone" class="fields-zone hidden">
+    <input type="text" id="fldName" maxlength="28" placeholder="Your name" />
+    <input type="text" id="fldRole" maxlength="28" placeholder="Stack / role (e.g. Full-stack, Design)" />
+    <div class="title-row">
+      <span id="fldTitle" class="builder-title">—</span>
+      <button id="rerollTitle" type="button" title="Generate another title">🎲</button>
+    </div>
+  </section>
+
+  <!-- Step 4: canvas preview -->
+  <section id="previewZone" class="preview-zone hidden">
+    <canvas id="canvas"></canvas>
+    <div class="crop-hint">Drag to reposition · pinch/scroll to zoom</div>
+  </section>
+
+  <!-- Step 5: actions -->
+  <section id="actionsZone" class="actions-zone hidden">
+    <button id="downloadBtn" class="btn btn-secondary">⬇ Download</button>
+    <button id="shareBtn" class="btn btn-primary">𝕏 Share to X</button>
+  </section>
+
+  <div id="statusMsg" class="status"></div>
+</main>
+
+<footer class="footer">Built for HH Goa 2026 · #FrameInGoa</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
